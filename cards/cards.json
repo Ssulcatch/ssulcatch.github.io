@@ -122,6 +122,78 @@
    "file": "cards/card_30.webp"
   },
   {
+   "id": 31,
+   "file": "cards/card_31.webp"
+  },
+  {
+   "id": 32,
+   "file": "cards/card_32.webp"
+  },
+  {
+   "id": 33,
+   "file": "cards/card_33.webp"
+  },
+  {
+   "id": 34,
+   "file": "cards/card_34.webp"
+  },
+  {
+   "id": 35,
+   "file": "cards/card_35.webp"
+  },
+  {
+   "id": 36,
+   "file": "cards/card_36.webp"
+  },
+  {
+   "id": 37,
+   "file": "cards/card_37.webp"
+  },
+  {
+   "id": 38,
+   "file": "cards/card_38.webp"
+  },
+  {
+   "id": 39,
+   "file": "cards/card_39.webp"
+  },
+  {
+   "id": 40,
+   "file": "cards/card_40.webp"
+  },
+  {
+   "id": 41,
+   "file": "cards/card_41.webp"
+  },
+  {
+   "id": 42,
+   "file": "cards/card_42.webp"
+  },
+  {
+   "id": 43,
+   "file": "cards/card_43.webp"
+  },
+  {
+   "id": 44,
+   "file": "cards/card_44.webp"
+  },
+  {
+   "id": 45,
+   "file": "cards/card_45.webp"
+  },
+  {
+   "id": 46,
+   "file": "cards/card_46.webp"
+  },
+  {
+   "id": 47,
+   "file": "cards/card_47.webp"
+  },
+  {
+   "id": 48,
+   "file": "cards/card_48.webp"
+  },
+  {
    "id": 49,
    "file": "cards/card_49.webp"
   },
@@ -150,6 +222,10 @@
    "file": "cards/card_55.webp"
   },
   {
+   "id": 56,
+   "file": "cards/card_56.webp"
+  },
+  {
    "id": 57,
    "file": "cards/card_57.webp"
   },
@@ -166,6 +242,10 @@
    "file": "cards/card_60.webp"
   },
   {
+   "id": 61,
+   "file": "cards/card_61.webp"
+  },
+  {
    "id": 62,
    "file": "cards/card_62.webp"
   },
@@ -174,8 +254,16 @@
    "file": "cards/card_63.webp"
   },
   {
+   "id": 64,
+   "file": "cards/card_64.webp"
+  },
+  {
    "id": 65,
    "file": "cards/card_65.webp"
+  },
+  {
+   "id": 66,
+   "file": "cards/card_66.webp"
   },
   {
    "id": 67,
@@ -184,6 +272,10 @@
   {
    "id": 68,
    "file": "cards/card_68.webp"
+  },
+  {
+   "id": 69,
+   "file": "cards/card_69.webp"
   },
   {
    "id": 70,
@@ -196,6 +288,38 @@
   {
    "id": 72,
    "file": "cards/card_72.webp"
+  },
+  {
+   "id": 73,
+   "file": "cards/card_73.webp"
+  },
+  {
+   "id": 74,
+   "file": "cards/card_74.webp"
+  },
+  {
+   "id": 75,
+   "file": "cards/card_75.webp"
+  },
+  {
+   "id": 76,
+   "file": "cards/card_76.webp"
+  },
+  {
+   "id": 77,
+   "file": "cards/card_77.webp"
+  },
+  {
+   "id": 78,
+   "file": "cards/card_78.webp"
+  },
+  {
+   "id": 79,
+   "file": "cards/card_79.webp"
+  },
+  {
+   "id": 80,
+   "file": "cards/card_80.webp"
   }
  ]
 }

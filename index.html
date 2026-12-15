@@ -74,27 +74,51 @@ body.phone .pile .cd{width:clamp(54px,22vw,96px)}
 
 </style>
 <style>
-.homecard{max-width:460px;margin:4vh auto;background:var(--cream);border:3px solid var(--brown);border-radius:22px;box-shadow:0 8px 0 var(--brown);padding:22px;display:grid;gap:14px;text-align:center}
-.homecard label{display:grid;gap:6px;text-align:left;font-size:17px}
-.homecard input{font:inherit;font-size:22px;color:var(--brown);border:3px solid var(--brown);border-radius:12px;padding:8px 12px;background:#fff;min-height:52px;width:100%}
-.homecard input:focus{outline:3px solid #e08a2a;outline-offset:2px}
-.homecard .row{display:flex;gap:10px}.homecard .row input{flex:1;text-align:center;letter-spacing:.2em}
-.or{color:var(--mute);font-size:15px}
-#homeMsg{min-height:1.5em;color:#d9433c;font-size:17px;margin:0}#homeMsg.wait{color:var(--mute)}
-.homenote{font-size:14px;color:var(--mute);margin:0}
-#home{display:none}body.home #home{display:block}body.home #game,body.home .hud{display:none}
+#home{display:none}body.home #home{display:block}body.home #game,body.home .top{display:none}
+.hm{max-width:430px;margin:0 auto;padding:6px 16px 40px;text-align:center}
+.mascot{width:230px;max-width:70vw;margin:0 auto;animation:bob2 2.4s ease-in-out infinite}
+.mascot svg{width:100%;height:auto;display:block}
+@keyframes bob2{50%{transform:translateY(-8px) rotate(-2deg)}}
+.htitle{font-size:3rem;margin:2px 0 0;color:var(--yel);-webkit-text-stroke:2px var(--brown);paint-order:stroke fill;text-shadow:0 4px 0 var(--brown);letter-spacing:3px;font-weight:400;line-height:1.1}
+.hsub{color:var(--mute);margin:2px 0 18px;font-size:17px}
+.panel{background:var(--cream);border:3px solid var(--brown);border-radius:24px;padding:22px;box-shadow:0 6px 0 rgba(90,58,40,.25);margin-bottom:18px;text-align:left}
+.panel input{width:100%;font:inherit;font-size:1.15rem;padding:12px 14px;border:3px solid var(--brown);border-radius:14px;background:#fff;color:var(--brown);margin-bottom:14px;outline:none;min-height:52px}
+.panel input:focus{border-color:#d9a93f}
+.hrow{display:flex;gap:10px;align-items:flex-start}.hrow input{flex:1;letter-spacing:.15em}
+.hb{font:inherit;font-size:1.2rem;color:#fff;border:3px solid var(--brown);border-radius:18px;padding:12px 22px;cursor:pointer;box-shadow:0 5px 0 var(--brown);transition:transform .08s,box-shadow .08s;-webkit-text-stroke:1px var(--brown);paint-order:stroke fill;text-shadow:0 2px 0 var(--brown);min-height:56px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.hb:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--brown)}
+.hb:disabled{filter:grayscale(.8) opacity(.6);cursor:default}
+.hb.pk{background:var(--pink)}.hb.gr{background:var(--lg)}.hb.wt{background:#fff;color:var(--brown);-webkit-text-stroke:0;text-shadow:none}
+.hb.full{width:100%;margin-bottom:14px}
+.hb .ic{width:34px;height:34px;display:inline-block}.hb .ic svg{width:100%;height:100%}
+.hnote{font-size:.9rem;color:var(--mute);margin:0}
+#homeMsg{min-height:1.4em;color:#d9433c;font-size:1rem;margin:4px 0 0}#homeMsg.wait{color:var(--mute)}
+.rules{font-size:1rem;line-height:1.6}
+.rules summary{cursor:pointer;font-size:1.15rem;list-style-position:inside}
+.rules ul{padding:0;margin:12px 0 0;list-style:none;display:grid;gap:10px}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.ri{display:inline-flex;width:42px;height:42px;flex:none;background:#fff;border:2px solid var(--brown);border-radius:10px;padding:3px}
+.ri svg{width:100%;height:100%}
+.rules b{color:#d9433c;font-weight:400}
+.pts{display:grid;gap:4px;margin-top:4px;font-size:.95rem}
+.pts span{background:#fff;border:2px solid #f0e0c4;border-radius:10px;padding:3px 8px}
 .code{font-size:clamp(18px,2.4vw,24px)}.code b{font-size:clamp(40px,7vw,72px);letter-spacing:.12em;display:block;line-height:1.05;color:#d9433c}
 .seat{pointer-events:none}.seat.off .av{opacity:.45}.gone{font-size:12px;color:#d9433c}
 [hidden]{display:none!important}
 </style>
-<section id="home"><div class="homecard">
-<label>내 이름<input id="nm" maxlength="8" autocomplete="off" placeholder="예: 민수"></label>
-<button class="btn go" id="mk">새 방 만들기</button>
-<div class="or">또는 친구가 만든 방에 들어가기</div>
-<div class="row"><input id="cd" inputmode="numeric" maxlength="4" placeholder="방 번호" aria-label="방 번호 4자리"><button class="btn y" id="jn">들어가기</button></div>
-<button class="btn" id="rejoin" hidden></button>
+<section id="home"><div class="hm">
+<div class="mascot" id="mascot"></div>
+<div class="htitle">썰캐치</div>
+<div class="hsub">썰 듣고, 속마음 캐치!</div>
+<div class="panel">
+<input id="nm" maxlength="8" autocomplete="off" placeholder="닉네임을 입력하세요" aria-label="닉네임">
+<button class="hb pk full" id="mk"><span class="ic" id="mkIc"></span>방 만들기</button>
+<div class="hrow"><input id="cd" inputmode="numeric" maxlength="4" placeholder="방 코드 4자리" aria-label="방 코드 4자리"><button class="hb gr" id="jn">참가</button></div>
+<button class="hb wt full" id="rejoin" hidden></button>
+<p class="hnote">친구가 알려준 방 코드 4자리를 넣고 참가를 누르세요. 3~6명이 함께해요.</p>
 <p id="homeMsg" role="status"></p>
-<p class="homenote">방을 만들거나 들어갈 때부터 접속이 시작되고, 나가면 끊겨요.</p>
+</div>
+<div class="panel rules"><details><summary>📖 게임 규칙 보기</summary><ul id="rulesList"></ul></details></div>
 </div></section>
 <div id="game">
 <div class="room" id="room"><div class="felt"><div class="center" id="center"></div></div><div id="seats"></div></div>
@@ -245,7 +269,7 @@ async function enter(c,n){
   dcRef=R('players/'+uid+'/online').onDisconnect();dcRef.set(false);
   try{localStorage.setItem('sc-last',JSON.stringify({code:c,name:n}))}catch(e){}
   screen='room';document.body.classList.remove('home');
-  listen('meta',v=>{S.meta=v;if(!v)return kicked('방이 닫혔어요');syncHost();render()});
+  listen('meta',v=>{S.meta=v;if(!v){if(screen==='room')kicked('방이 닫혔어요');return}syncHost();render()});
   listen('players',v=>{S.players=v||{};if(!S.players[uid]&&screen==='room')return kicked('방에서 나왔어요');syncHost();render();hostTick()});
   listen('pub',v=>{if(S.pub&&S.pub.phase==='end'&&(!v||v.phase!=='end'))closeZoom();S.pub=v;const k=v&&v.startedAt;if(k!==gameKey){gameKey=k;peeks=PEEKS;sel=null}render();hostTick()});
   listen('done',v=>{S.done=v||{};render()});
@@ -498,6 +522,41 @@ $('zPct').onclick=()=>setZ(100);
 addEventListener('resize',()=>{if(vs==='auto')applyView()});
 applyView();
 fetch('cards/cards.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.cards&&j.cards.length>=MAX*HAND+MAX){CARDS=j.cards;cmap=CMAP()}}).catch(()=>{}).finally(()=>CARDS.forEach(c=>{const im=new Image();im.src=c.file}));
+/* ---------- 첫 화면: 이야기 보따리를 든 배 + 게임 설명 ---------- */
+const PEAR_BODY=`<circle cx="50" cy="56" r="36" fill="#f0c96a" stroke="${B}" stroke-width="${SW}"/><ellipse cx="32" cy="42" rx="6" ry="9" fill="#fff" opacity=".45"/><g fill="#c8963f"><circle cx="40" cy="30" r="1.6"/><circle cx="64" cy="34" r="1.6"/><circle cx="74" cy="52" r="1.6"/><circle cx="26" cy="62" r="1.6"/><circle cx="60" cy="82" r="1.6"/><circle cx="40" cy="84" r="1.6"/></g><path d="M50 21 L52 6" stroke="${B}" stroke-width="5" stroke-linecap="round"/><ellipse cx="66" cy="10" rx="12" ry="6" fill="#8bcf6e" stroke="${B}" stroke-width="3" transform="rotate(-8 66 10)"/>${face(50,58)}`;
+const BUNDLE=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-24 4 Q-34 34 -14 40 Q0 44 14 40 Q34 34 24 4 Q0 -4 -24 4Z" fill="#b99cf0" stroke="${B}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-20 14 Q0 22 20 14 M-24 26 Q0 34 24 26" stroke="#8f6fd6" stroke-width="3" fill="none"/><g fill="#ffe066" stroke="${B}" stroke-width="1.5"><circle cx="-10" cy="20" r="3"/><circle cx="10" cy="20" r="3"/><circle cx="0" cy="31" r="3"/></g><path d="M-6 4 L-22 -12 Q-14 -16 -4 -2Z M6 4 L22 -12 Q14 -16 4 -2Z" fill="#b99cf0" stroke="${B}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="0" cy="2" rx="7" ry="5" fill="#8f6fd6" stroke="${B}" stroke-width="2.5"/></g>`;
+const MASCOT=`<svg viewBox="0 0 150 118" xmlns="http://www.w3.org/2000/svg"><ellipse cx="66" cy="112" rx="44" ry="5" fill="${B}" opacity=".12"/>
+<g transform="translate(18 14)">
+<path d="M15 56 l-10 -12" stroke="${B}" stroke-width="4" stroke-linecap="round"/><circle cx="4" cy="42" r="4.5" fill="${B}"/>
+${PEAR_BODY}
+<path d="M84 58 Q94 52 100 54" stroke="${B}" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+${BUNDLE(122,72,.95)}
+<circle cx="118" cy="69" r="5" fill="${B}"/>
+<g><path d="M110 22 h34 a6 6 0 0 1 6 6 v12 a6 6 0 0 1 -6 6 h-20 l-8 8 v-8 h-6 a6 6 0 0 1 -6 -6 v-12 a6 6 0 0 1 6 -6z" fill="#fff" stroke="${B}" stroke-width="3" stroke-linejoin="round"/><circle cx="118" cy="34" r="3" fill="${B}"/><circle cx="127" cy="34" r="3" fill="${B}"/><circle cx="136" cy="34" r="3" fill="${B}"/></g>
+</svg>`;
+const ico=i=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${i}</svg>`;
+const IC={
+ pear:FRUIT[0],
+ bundle:ico(BUNDLE(50,40,1.25)),
+ card:ico(`<rect x="22" y="14" width="56" height="72" rx="8" fill="#fff" stroke="${B}" stroke-width="5"/><circle cx="50" cy="42" r="12" fill="#f0c96a" stroke="${B}" stroke-width="3"/><path d="M30 78 l14 -18 l10 10 l8 -8 l10 16z" fill="#8bcf6e" stroke="${B}" stroke-width="3" stroke-linejoin="round"/>`),
+ cards:ico(`<rect x="12" y="22" width="44" height="58" rx="7" fill="#fde7b0" stroke="${B}" stroke-width="4" transform="rotate(-12 34 51)"/><rect x="44" y="18" width="44" height="58" rx="7" fill="#fff" stroke="${B}" stroke-width="4" transform="rotate(10 66 47)"/><text x="64" y="58" font-size="30" text-anchor="middle" fill="${B}" transform="rotate(10 66 47)">?</text>`),
+ catch:ico(`<circle cx="44" cy="44" r="24" fill="#fff" stroke="${B}" stroke-width="6"/><path d="M62 62 l20 20" stroke="${B}" stroke-width="10" stroke-linecap="round"/><circle cx="44" cy="44" r="10" fill="#ff9aa2"/>`),
+ star:ico(`<path d="M50 10 l11 24 l26 3 l-19 18 l5 26 l-23 -13 l-23 13 l5 -26 l-19 -18 l26 -3z" fill="#f0c96a" stroke="${B}" stroke-width="5" stroke-linejoin="round"/>`),
+ eye:ico(`<path d="M8 50 Q50 10 92 50 Q50 90 8 50Z" fill="#fff" stroke="${B}" stroke-width="5"/><circle cx="50" cy="50" r="14" fill="${B}"/><circle cx="54" cy="45" r="4" fill="#fff"/>`),
+ trophy:ico(`<path d="M30 14 h40 v22 a20 20 0 0 1 -40 0z" fill="#f0c96a" stroke="${B}" stroke-width="5" stroke-linejoin="round"/><path d="M30 22 h-12 a12 12 0 0 0 14 18 M70 22 h12 a12 12 0 0 1 -14 18" fill="none" stroke="${B}" stroke-width="5"/><path d="M50 56 v14 M34 84 h32 v-14 h-32z" fill="#f0c96a" stroke="${B}" stroke-width="5" stroke-linejoin="round"/>`)};
+$('mascot').innerHTML=MASCOT;$('mkIc').innerHTML=FRUIT[0];
+const RI=a=>`<span class="ri">${a}</span>`;
+$('rulesList').innerHTML=[
+ [IC.pear,'<b>3~6명</b>이 함께해요. 모두 그림 카드를 <b>6장</b>씩 받고, 차례대로 한 명씩 <b>썰쟁이</b>가 돼요.'],
+ [IC.bundle,'<b>썰쟁이</b>는 내 카드 중 한 장을 골라, 그 그림에 어울리는 이야기(썰)를 <b>입으로</b> 풀어요. 한 단어, 한 문장, 노래, 몸짓 무엇이든 좋아요.'],
+ [IC.card,'다른 친구들은 썰을 듣고, 거기에 어울리는 <b>내 카드</b>를 한 장씩 몰래 내요. 썰쟁이 카드처럼 보이게 고르면 좋아요!'],
+ [IC.cards,'낸 카드들이 섞여서 펼쳐져요. 누가 낸 카드인지는 아무도 몰라요.'],
+ [IC.catch,'썰쟁이의 카드가 어떤 건지 <b>캐치</b>하세요! 내가 낸 카드는 고를 수 없어요.'],
+ [IC.star,'<b>점수</b><div class="pts"><span>일부만 캐치하면 → 썰쟁이 +3, 맞힌 친구 +3</span><span>모두 맞히거나 아무도 못 맞히면 → 썰쟁이 +1, 나머지 친구 +2</span><span>내 카드에 표를 받으면 → 1표마다 +1</span></div><div style="margin-top:4px">너무 쉽지도, 너무 어렵지도 않게 썰을 푸는 게 비결이에요!</div>'],
+ [IC.eye,'<b>점수판</b>은 게임 중에 <b>3번</b>만, 5초 동안 볼 수 있어요.'],
+ [IC.trophy,'모두가 썰쟁이를 <b>두 번씩</b> 하면 게임 끝! 점수가 가장 높은 사람이 우승해요.'],
+].map(([i,t])=>`<li>${RI(i)}<span>${t}</span></li>`).join('');
+
 showHome();
 window.__sc={S:()=>S,uid:()=>uid};
 }
